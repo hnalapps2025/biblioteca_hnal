@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\CheckAdminRole::class,
             'lector.activo' => \App\Http\Middleware\CheckActiveReader::class,
         ]);
+		$middleware->trustProxies(
+			at: ['172.16.1.3'],
+			headers: Request::HEADER_X_FORWARDED_PROTO
+		);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

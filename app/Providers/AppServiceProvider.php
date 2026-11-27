@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Database\Events\ConnectionEstablished;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,5 +28,8 @@ class AppServiceProvider extends ServiceProvider
                 $event->connection->getPdo()->exec('SET DATEFORMAT ymd;');
             }
         });
+		if (app()->environment('production')) {
+			URL::forceScheme('https');
+		}
     }
 }
