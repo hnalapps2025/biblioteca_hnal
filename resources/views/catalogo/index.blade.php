@@ -69,7 +69,7 @@
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
                 Repositorio Digital Institucional
             </span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Biblioteca Digital de Consulta</h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Biblioteca Hospital Nacional Arzobispo Loayza</h1>
             <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
                 Explore libros electrónicos, manuales, guías y documentos técnicos institucionales disponibles para su visualización y descarga.
             </p>

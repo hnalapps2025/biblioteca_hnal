@@ -54,7 +54,7 @@ class AutenticacionYLectoresTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('portada.png');
-        $response->assertSee('Biblioteca Digital');
+        $response->assertSee('Hospital Nacional Arzobispo Loayza');
         $response->assertSee('Acceso a la Biblioteca');
     }
 

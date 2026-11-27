@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Acceso') | {{ config('app.name', 'Biblioteca Digital Institucional') }}</title>
+    <title>@yield('title', 'Acceso') | {{ config('app.name', 'Biblioteca Hospital Nacional Arzobispo Loayza') }}</title>
     <!-- Fuentes Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,13 +50,9 @@
             @yield('custom_header')
         @else
             <div class="text-center mb-8">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-700 to-cyan-500 shadow-lg shadow-blue-500/25 mb-4 text-white">
-                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                </div>
+                <img src="{{ asset('images/inicio_login.jpg') }}" alt="Logo Hospital Nacional Arzobispo Loayza" class="inline-flex items-center justify-center w-16 h-16 rounded-2xl object-contain shadow-lg shadow-blue-500/25 mb-4 bg-white p-1">
                 <h1 class="text-2xl font-bold tracking-tight text-white">{{ config('app.name') }}</h1>
-                <p class="text-sm text-slate-400 mt-1">Plataforma Digital de Consulta y Documentación</p>
+                <p class="text-sm text-slate-400 mt-1">Hospital Nacional Arzobispo Loayza</p>
             </div>
         @endif
 

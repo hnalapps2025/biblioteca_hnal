@@ -65,7 +65,7 @@
             <label class="flex items-start cursor-pointer select-none">
                 <input type="checkbox" name="terms" required class="w-4 h-4 mt-0.5 rounded bg-slate-900 border-slate-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900">
                 <span class="ml-2.5 text-xs text-slate-300 leading-relaxed">
-                    Acepto los términos y condiciones de uso de la Biblioteca Digital Institucional y las políticas de confidencialidad de la información.
+                    Acepto los términos y condiciones de uso de la Biblioteca Hospital Nacional Arzobispo Loayza y las políticas de confidencialidad de la información.
                 </span>
             </label>
             @error('terms')
