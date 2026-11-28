@@ -7,6 +7,7 @@ use Illuminate\Database\Events\ConnectionEstablished;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -52,5 +53,8 @@ class AppServiceProvider extends ServiceProvider
                     'url' => $url,
                 ]);
         });
+		if (app()->environment('production')) {
+			URL::forceScheme('https');
+		}
     }
 }
