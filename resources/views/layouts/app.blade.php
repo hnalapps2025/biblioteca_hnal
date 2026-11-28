@@ -254,7 +254,7 @@
 
             <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500">
                 <p>&copy; {{ date('Y') }} {{ config('app.name') }}. Todos los derechos reservados.</p>
-                <p class="mt-2 sm:mt-0">Desarrollado en Laravel 13 con Microsoft SQL Server</p>
+                <p class="mt-2 sm:mt-0">Oficina de Estadistica e Informática</p>
             </div>
         </div>
     </footer>

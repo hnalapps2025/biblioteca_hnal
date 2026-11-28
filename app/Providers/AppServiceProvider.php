@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Database\Events\ConnectionEstablished;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,6 +28,29 @@ class AppServiceProvider extends ServiceProvider
             if ($event->connectionName === 'sqlsrv' || $event->connection->getDriverName() === 'sqlsrv') {
                 $event->connection->getPdo()->exec('SET DATEFORMAT ymd;');
             }
+        });
+
+        // Personalización del correo institucional de verificación de cuenta
+        VerifyEmail::toMailUsing(function (object $notifiable, string $url) {
+            $nombreCompleto = trim(($notifiable->name ?? '') . ' ' . ($notifiable->last_name ?? ''));
+            if (empty($nombreCompleto)) {
+                $nombreCompleto = 'Usuario Institucional';
+            }
+
+            return (new MailMessage)
+                ->subject('Verificación de Correo Electrónico - ' . config('app.name'))
+                ->view('emails.verify-email', [
+                    'user' => $notifiable,
+                    'nombreCompleto' => $nombreCompleto,
+                    'email' => $notifiable->getEmailForVerification(),
+                    'url' => $url,
+                ])
+                ->text('emails.verify-email-text', [
+                    'user' => $notifiable,
+                    'nombreCompleto' => $nombreCompleto,
+                    'email' => $notifiable->getEmailForVerification(),
+                    'url' => $url,
+                ]);
         });
     }
 }
